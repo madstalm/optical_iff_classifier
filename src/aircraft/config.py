@@ -21,9 +21,10 @@ import yaml
 ON_KAGGLE: bool = Path("/kaggle").exists()
 
 if ON_KAGGLE:
-    # /kaggle/working is the only writable folder on Kaggle, and anything left
-    # there after a "Save & Run All" shows up in the notebook's Output tab.
-    DATA_ROOT = Path("/kaggle/working/data")
+    # Anything left in /kaggle/working is kept as the notebook's output, so models go
+    # there. The dataset goes in /tmp instead, which Kaggle throws away: otherwise all
+    # 10,000 images become output files, and downloading one model takes forever.
+    DATA_ROOT = Path("/tmp/data")
     OUT_ROOT = Path("/kaggle/working/outputs")
 else:
     # On your laptop: folders next to wherever you start Python/Jupyter.

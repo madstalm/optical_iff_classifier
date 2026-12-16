@@ -324,7 +324,9 @@ def export_for_android(learn: Learner, taxonomy: pd.DataFrame, image_paths, out_
     tflite = TFLiteModel(path)
     table = check_parity(learn, tflite, image_paths)
 
-    # Use the most confident image as the app's built-in test.
-    best = table["confidence"].idxmax()
-    write_test_case(learn, tflite, list(image_paths)[best], out_dir)
+    # For the app's built-in test, use an image the model is only fairly sure about
+    # (near 60%). At 99.9%, small preprocessing mistakes barely change the result, so
+    # the test would pass even when something is wrong.
+    pick = (table["confidence"] - 0.6).abs().idxmin()
+    write_test_case(learn, tflite, list(image_paths)[pick], out_dir)
     return table
