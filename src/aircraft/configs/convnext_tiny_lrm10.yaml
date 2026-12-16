@@ -1,0 +1,15 @@
+# convnext_tiny_lrm10.yaml: baseline, but the pretrained backbone learns faster.
+#
+# lr_mult: how many times smaller the backbone's learning rate is than the head's
+# (fastai's default is 100). 10 is a guess for this model: only mobilenetv4 was tested.
+
+arch: convnext_tiny.fb_in22k
+img_size: 320
+batch_size: 32
+valid_split: val
+sample_frac: 1.0
+epochs: 10
+base_lr: 0.002
+lr_mult: 10   # <- changed
+mixed_precision: true
+seed: 42

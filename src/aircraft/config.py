@@ -55,6 +55,7 @@ class Config:
     sample_frac: float = 1.0
     epochs: int = 10
     base_lr: float = 2e-3
+    lr_mult: float = 100
     label_smoothing: float = 0.0
     mixed_precision: bool = True
     seed: int = 42

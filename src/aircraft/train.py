@@ -55,9 +55,15 @@ def train(learn: Learner, cfg: Config) -> Learner:
          so the random new head doesn't wreck the good pretrained weights.
       2. `cfg.epochs` epochs with everything UNFROZEN, using lower learning rates
          for early layers (discriminative learning rates) and the one-cycle schedule.
+
+    In phase 2 the new head trains at up to base_lr / 2, and the pretrained backbone at
+    that divided by cfg.lr_mult. A big lr_mult protects what the backbone already knows,
+    but too big and it barely adapts to aircraft. fastai's default of 100 was far too
+    big for mobilenetv4: in short tests (4 epochs, 224 px), validation accuracy was
+    22.6% with 100, 31.9% with 10 and 37.3% with 3.
     """
     set_seed(cfg.seed, reproducible=True)
-    learn.fine_tune(cfg.epochs, base_lr=cfg.base_lr)
+    learn.fine_tune(cfg.epochs, base_lr=cfg.base_lr, lr_mult=cfg.lr_mult)
     return learn
 
 

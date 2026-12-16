@@ -1,0 +1,15 @@
+# mobilenetv4_medium_lrm3.yaml: mobilenetv4_medium, but the pretrained backbone learns faster.
+#
+# lr_mult: how many times smaller the backbone's learning rate is than the head's.
+# See train() in train.py for why 3 and not fastai's default of 100.
+
+arch: mobilenetv4_conv_medium.e500_r256_in1k
+img_size: 320
+batch_size: 32
+valid_split: val
+sample_frac: 1.0
+epochs: 10
+base_lr: 0.002
+lr_mult: 3   # <- changed
+mixed_precision: true
+seed: 42

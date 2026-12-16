@@ -1,0 +1,101 @@
+variant,family,manufacturer,iff
+ATR-42,ATR-42,ATR,friend
+ATR-72,ATR-72,ATR,friend
+A300B4,A300,Airbus,friend
+A310,A310,Airbus,friend
+A318,A320,Airbus,friend
+A319,A320,Airbus,friend
+A320,A320,Airbus,friend
+A321,A320,Airbus,friend
+A330-200,A330,Airbus,friend
+A330-300,A330,Airbus,friend
+A340-200,A340,Airbus,friend
+A340-300,A340,Airbus,friend
+A340-500,A340,Airbus,friend
+A340-600,A340,Airbus,friend
+A380,A380,Airbus,friend
+An-12,An-12,Antonov,foe
+Beechcraft 1900,Beechcraft 1900,Beechcraft,friend
+Model B200,King Air,Beechcraft,friend
+707-320,Boeing 707,Boeing,friend
+Boeing 717,Boeing 717,Boeing,friend
+727-200,Boeing 727,Boeing,friend
+737-200,Boeing 737,Boeing,friend
+737-300,Boeing 737,Boeing,friend
+737-400,Boeing 737,Boeing,friend
+737-500,Boeing 737,Boeing,friend
+737-600,Boeing 737,Boeing,friend
+737-700,Boeing 737,Boeing,friend
+737-800,Boeing 737,Boeing,friend
+737-900,Boeing 737,Boeing,friend
+747-100,Boeing 747,Boeing,friend
+747-200,Boeing 747,Boeing,friend
+747-300,Boeing 747,Boeing,friend
+747-400,Boeing 747,Boeing,friend
+757-200,Boeing 757,Boeing,friend
+757-300,Boeing 757,Boeing,friend
+767-200,Boeing 767,Boeing,friend
+767-300,Boeing 767,Boeing,friend
+767-400,Boeing 767,Boeing,friend
+777-200,Boeing 777,Boeing,friend
+777-300,Boeing 777,Boeing,friend
+Global Express,Global Express,Bombardier Aerospace,friend
+BAE 146-200,BAE 146,British Aerospace,friend
+BAE 146-300,BAE 146,British Aerospace,friend
+BAE-125,BAE-125,British Aerospace,friend
+Hawk T1,Hawk T1,British Aerospace,friend
+CRJ-200,CRJ-200,Canadair,friend
+CRJ-700,CRJ-700,Canadair,friend
+CRJ-900,CRJ-700,Canadair,friend
+Challenger 600,Challenger 600,Canadair,friend
+Cessna 172,Cessna 172,Cessna,friend
+Cessna 208,Cessna 208,Cessna,friend
+Cessna 525,Cessna Citation,Cessna,friend
+Cessna 560,Cessna Citation,Cessna,friend
+SR-20,SR-20,Cirrus Aircraft,friend
+Falcon 2000,Falcon 2000,Dassault Aviation,friend
+Falcon 900,Falcon 900,Dassault Aviation,friend
+Dornier 328,Dornier 328,Dornier,friend
+C-47,C-47,Douglas Aircraft Company,friend
+DC-3,DC-3,Douglas Aircraft Company,friend
+DC-6,DC-6,Douglas Aircraft Company,friend
+DC-8,DC-8,Douglas Aircraft Company,friend
+EMB-120,EMB-120,Embraer,friend
+E-170,Embraer E-Jet,Embraer,friend
+E-190,Embraer E-Jet,Embraer,friend
+E-195,Embraer E-Jet,Embraer,friend
+ERJ 135,Embraer ERJ 145,Embraer,friend
+ERJ 145,Embraer ERJ 145,Embraer,friend
+Embraer Legacy 600,Embraer Legacy 600,Embraer,friend
+Eurofighter Typhoon,Eurofighter Typhoon,Eurofighter,friend
+Metroliner,Metroliner,Fairchild,friend
+Fokker 100,Fokker 100,Fokker,friend
+Fokker 50,Fokker 50,Fokker,friend
+Fokker 70,Fokker 70,Fokker,friend
+Gulfstream IV,Gulfstream,Gulfstream Aerospace,friend
+Gulfstream V,Gulfstream,Gulfstream Aerospace,friend
+Il-76,Il-76,Ilyushin,foe
+C-130,C-130,Lockheed Corporation,friend
+L-1011,L-1011,Lockheed Corporation,friend
+F-16A/B,F-16,Lockheed Martin,friend
+DC-10,DC-10,McDonnell Douglas,friend
+DC-9-30,DC-9,McDonnell Douglas,friend
+F/A-18,F/A-18,McDonnell Douglas,friend
+MD-11,MD-11,McDonnell Douglas,friend
+MD-80,MD-80,McDonnell Douglas,friend
+MD-87,MD-80,McDonnell Douglas,friend
+MD-90,MD-90,McDonnell Douglas,friend
+Tornado,Tornado,Panavia,friend
+PA-28,PA-28,Piper,friend
+DR-400,DR-400,Robin,friend
+Saab 2000,Saab 2000,Saab,friend
+Saab 340,Saab 340,Saab,friend
+Spitfire,Spitfire,Supermarine,friend
+Tu-134,Tu-134,Tupolev,friend
+Tu-154,Tu-154,Tupolev,friend
+Yak-42,Yak-42,Yakovlev,friend
+DH-82,DH-82,de Havilland,friend
+DHC-1,DHC-1,de Havilland,friend
+DHC-6,DHC-6,de Havilland,friend
+DHC-8-100,Dash 8,de Havilland,friend
+DHC-8-300,Dash 8,de Havilland,friend
