@@ -26,6 +26,7 @@ requires-python = ">=3.10"
 # different one, which is a classic source of headaches.
 dependencies = [
     "fastai>=2.8",   # high-level training library (DataLoaders, Learner, lr_find, ...)
+    "fastdownload<0.0.9",  # fastai helper; 0.0.9 imports `fcntl`, which doesn't exist on Windows
     "timm",          # hundreds of modern pretrained image models
     "pyyaml",        # reads our .yaml config files
     "pandas",        # tables, used to list image paths + labels
@@ -45,9 +46,10 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["src"]
 
-# Ship the YAML config files inside the package, so they're available on Kaggle too.
+# Ship the YAML configs and the IFF mapping CSV inside the package, so they're
+# available on Kaggle too.
 [tool.setuptools.package-data]
-aircraft = ["configs/*.yaml"]
+aircraft = ["configs/*.yaml", "*.csv"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
