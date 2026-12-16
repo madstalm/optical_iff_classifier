@@ -54,7 +54,7 @@ the same code runs on both your laptop and Kaggle.
    from GitHub, so anything you haven't pushed won't exist there.
 3. Run `scripts/push_to_kaggle.sh` (or edit the notebook in the Kaggle web editor).
 4. On Kaggle, the first cell of `02_train.ipynb` runs
-   `pip install git+https://github.com/<you>/aircraft-classifier.git`, then trains.
+   `pip install git+https://github.com/<you>/optical_iff_classifier.git`, then trains.
 
 The dataset and trained models are **not** shared through git. Each machine downloads
 the dataset itself, and trained models are downloaded from Kaggle's output tab
@@ -73,7 +73,7 @@ the dataset itself, and trained models are downloaded from Kaggle's output tab
    git add .
    git commit -m "Project skeleton"
    git branch -M main
-   git remote add origin https://github.com/<YOUR_USERNAME>/aircraft-classifier.git
+   git remote add origin https://github.com/<YOUR_USERNAME>/optical_iff_classifier.git
    git push -u origin main
    ```
 3. Replace every `<YOUR_USERNAME>` in this repo with your GitHub username.

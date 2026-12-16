@@ -1,6 +1,6 @@
 {
-  "id": "YOUR_KAGGLE_USERNAME/aircraft-classifier-train",
-  "title": "aircraft-classifier-train",
+  "id": "talmagemadsen/optical-iff-classifier-train",
+  "title": "optical-iff-classifier-train",
   "code_file": "02_train.ipynb",
   "language": "python",
   "kernel_type": "notebook",
