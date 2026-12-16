@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App icon: a simple aircraft silhouette, drawn as a path. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#0B3D66"
+        android:pathData="M0,0h48v48h-48z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M24,6 L27,10 L27,19 L42,28 L42,32 L27,27 L27,36 L32,40 L32,43 L24,41 L16,43 L16,40 L21,36 L21,27 L6,32 L6,28 L21,19 L21,10 Z" />
+</vector>

@@ -1,0 +1,16 @@
+# mobilenetv4_medium.yaml: a phone-sized model.
+#
+# ~9.5M parameters instead of convnext_tiny's ~28M, and designed for phone chips.
+# Everything else matches the baseline, so the accuracy gap is the price of the
+# smaller model. Alternatives to try: efficientnet_b0.ra_in1k (5.4M) or
+# mobilenetv3_large_100.ra_in1k (5.2M).
+
+arch: mobilenetv4_conv_medium.e500_r256_in1k   # <- changed from baseline
+img_size: 320
+batch_size: 32
+valid_split: val
+sample_frac: 1.0
+epochs: 10
+base_lr: 0.002
+mixed_precision: true
+seed: 42

@@ -19,18 +19,20 @@ optical_iff_deep_learning/
 ├── src/aircraft/             <- THE REAL CODE lives here, as plain .py files
 │   ├── __init__.py
 │   ├── config.py             <- finds paths (laptop vs Kaggle) and loads settings
-│   ├── configs/baseline.yaml <- hyperparameters (model, image size, epochs, ...)
+│   ├── configs/*.yaml        <- hyperparameters, one file per experiment
 │   ├── data.py               <- downloads the dataset and builds fastai DataLoaders
 │   ├── train.py              <- builds the model and trains it
 │   ├── evaluate.py           <- accuracy + "which aircraft get confused?"
-│   └── export.py             <- (later) converts the model for Android
+│   └── export.py             <- converts the model for Android and checks the result
 ├── notebooks/
 │   ├── 01_explore_data.ipynb <- look at the data; runs fine on your laptop
 │   ├── 02_train.ipynb        <- thin "driver" notebook that runs on Kaggle
-│   └── kernel-metadata.json  <- tells the Kaggle CLI which notebook to upload
-├── scripts/push_to_kaggle.sh <- one command to upload 02_train to Kaggle
-├── tests/test_data.py        <- quick sanity checks you can run locally
-├── android/                  <- (later) the phone app
+│   ├── kernel-metadata.json  <- tells the Kaggle CLI which notebook to upload
+│   └── export/03_export.ipynb <- makes the phone's model files (Kaggle, no GPU)
+├── scripts/push_to_kaggle.ps1 <- upload a notebook to Kaggle (.sh = the bash version)
+├── scripts/get_android_assets.ps1 <- download the exported model into the app
+├── tests/                    <- quick sanity checks you can run locally
+├── android/                  <- the phone app (see android/README.md)
 ├── data/                     <- (created automatically, NOT in git) the dataset
 └── outputs/                  <- (created automatically, NOT in git) trained models
 ```
@@ -125,8 +127,10 @@ python -c "import torch; print(torch.cuda.is_available(), torch.cuda.get_device_
 |---|---|
 | Run the quick tests | `pytest` |
 | Open notebooks locally | `jupyter lab` (or open them in VS Code) |
-| Upload the training notebook to Kaggle | `bash scripts/push_to_kaggle.sh` |
-| Download Kaggle outputs (models) | `kaggle kernels output <kaggle-user>/aircraft-classifier-train -p outputs/` |
+| Run the training notebook on Kaggle (GPU) | `.\scripts\push_to_kaggle.ps1 train` |
+| Run the export notebook on Kaggle (CPU) | `.\scripts\push_to_kaggle.ps1 export` |
+| Copy the exported model into the app | `.\scripts\get_android_assets.ps1` |
+| Download Kaggle outputs (models) | `kaggle kernels output talmagemadsen/optical-iff-classifier-train -p outputs/` |
 
 ---
 

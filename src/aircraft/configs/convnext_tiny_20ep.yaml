@@ -1,0 +1,11 @@
+# convnext_tiny_20ep.yaml: baseline trained for twice as long.
+
+arch: convnext_tiny.fb_in22k
+img_size: 320
+batch_size: 32
+valid_split: val
+sample_frac: 1.0
+epochs: 20   # <- changed from baseline
+base_lr: 0.002
+mixed_precision: true
+seed: 42

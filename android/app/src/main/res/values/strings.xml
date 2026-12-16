@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Optical IFF</string>
+    <string name="loading">Loading…</string>
+    <string name="test_image_description">Bundled test image</string>
+</resources>

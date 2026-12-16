@@ -38,3 +38,7 @@ Thumbs.db
 android/**/build/
 android/.gradle/
 android/local.properties
+.kotlin/
+
+# The exported model files and a dataset photo, created by scripts/get_android_assets.ps1
+android/app/src/main/assets/

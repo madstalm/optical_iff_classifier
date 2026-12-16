@@ -41,6 +41,13 @@ dev = [
     "kaggle",        # Kaggle command-line tool (push notebooks, download outputs)
 ]
 
+# Only needed to convert a model for the phone. 03_export.ipynb installs these on Kaggle.
+# The "; sys_platform" part makes pip skip the converter on Windows, where it can't run.
+export = [
+    "litert-torch>=0.11; sys_platform == 'linux'",  # PyTorch -> .tflite converter
+    "ai-edge-litert",                               # runs .tflite files in Python
+]
+
 # Tell setuptools our code lives in src/ (the "src layout", a common convention
 # that prevents accidentally importing the un-installed copy).
 [tool.setuptools.packages.find]

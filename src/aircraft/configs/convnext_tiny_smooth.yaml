@@ -1,0 +1,15 @@
+# convnext_tiny_smooth.yaml: baseline with label smoothing (explained in train.py).
+#
+# Watch the IFF numbers too: smoothing lowers the model's confidence, so more images
+# may fall under the IFF threshold and become "ambiguous".
+
+arch: convnext_tiny.fb_in22k
+img_size: 320
+batch_size: 32
+valid_split: val
+sample_frac: 1.0
+epochs: 10
+base_lr: 0.002
+mixed_precision: true
+seed: 42
+label_smoothing: 0.1   # <- changed from baseline

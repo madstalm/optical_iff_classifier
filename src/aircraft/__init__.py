@@ -6,7 +6,7 @@ This file marks the folder as a Python package. The modules are:
     aircraft.data      - dataset download + fastai DataLoaders
     aircraft.train     - build the model (Learner) and train it
     aircraft.evaluate  - accuracy and most-confused classes
-    aircraft.export    - (later) conversion for Android
+    aircraft.export    - converts the trained model for the Android app
 """
 
 __version__ = "0.1.0"

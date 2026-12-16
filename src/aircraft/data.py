@@ -131,6 +131,12 @@ def get_dataloaders(cfg: Config, data_dir: Path | None = None):
     valid_df = load_split_df(cfg.valid_split, data_dir).assign(is_valid=True)
     df = pd.concat([train_df, valid_df], ignore_index=True)
 
+    # List every variant BEFORE sampling. By default fastai builds its class list from
+    # the training images it sees. With a small sample, a variant can have no training
+    # images left but still appear in validation, which crashes with a KeyError. It also
+    # keeps the model at 100 outputs in smoke tests, same as in real runs.
+    vocab = sorted(df["label"].unique())
+
     # Optionally use only a random fraction of the data (quick laptop debugging).
     if cfg.sample_frac < 1.0:
         df = df.sample(frac=cfg.sample_frac, random_state=cfg.seed).reset_index(drop=True)
@@ -138,7 +144,7 @@ def get_dataloaders(cfg: Config, data_dir: Path | None = None):
     # The DataBlock is a "recipe" describing how to turn a row of `df` into a
     # (image, label) pair, and how to augment it.
     block = DataBlock(
-        blocks=(ImageBlock, CategoryBlock),       # input = image, target = one category
+        blocks=(ImageBlock, CategoryBlock(vocab=vocab)),  # input = image, target = one category
         get_x=ColReader("path"),                  # where to find the image file
         get_y=ColReader("label"),                 # where to find the label
         splitter=_col_splitter("is_valid"),       # train/valid split from our column

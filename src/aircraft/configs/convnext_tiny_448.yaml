@@ -1,0 +1,16 @@
+# convnext_tiny_448.yaml: baseline at higher resolution.
+#
+# More pixels show more of the small details (windows, engines) that separate
+# variants. 448 px has about twice the pixels of 320 px, so each epoch takes about
+# twice as long. The batch size is halved to fit in GPU memory, and the learning rate
+# is halved with it (smaller batches give noisier steps, so we take smaller ones).
+
+arch: convnext_tiny.fb_in22k
+img_size: 448   # <- changed from baseline
+batch_size: 16   # <- changed from baseline
+valid_split: val
+sample_frac: 1.0
+epochs: 10
+base_lr: 0.001   # <- changed from baseline
+mixed_precision: true
+seed: 42

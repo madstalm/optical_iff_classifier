@@ -10,7 +10,13 @@ FIRST DRAFT: we'll run and adjust this together once the data pipeline is confir
 
 from pathlib import Path
 
-from fastai.vision.all import Learner, accuracy, set_seed, vision_learner
+from fastai.vision.all import (
+    LabelSmoothingCrossEntropyFlat,
+    Learner,
+    accuracy,
+    set_seed,
+    vision_learner,
+)
 
 from .config import OUT_ROOT, Config
 
@@ -22,7 +28,12 @@ def build_learner(dls, cfg: Config) -> Learner:
     removes its original 1000-class "head" and attaches a new head with one
     output per aircraft variant (it reads the class count from `dls`).
     """
-    learn = vision_learner(dls, cfg.arch, metrics=accuracy)
+    # Label smoothing: instead of "100% A320, 0% everything else", the target becomes
+    # e.g. "90% A320, with 10% spread over all classes". That stops the model from
+    # becoming overconfident, which often helps when classes look alike.
+    # None means "use fastai's default", which is plain cross-entropy.
+    loss = LabelSmoothingCrossEntropyFlat(eps=cfg.label_smoothing) if cfg.label_smoothing else None
+    learn = vision_learner(dls, cfg.arch, loss_func=loss, metrics=accuracy)
 
     if cfg.mixed_precision:
         # Use 16-bit floats where it's safe: faster training, less GPU memory.
