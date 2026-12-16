@@ -1,0 +1,53 @@
+# pyproject.toml: the "ID card" for this project.
+#
+# It tells pip how to install the code in src/aircraft/ as a package called
+# `aircraft`. Once installed, any notebook or script can simply do:
+#     from aircraft.data import get_dataloaders
+# That works on your laptop (via `pip install -e .`) and on Kaggle
+# (via `pip install git+https://github.com/...`).
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aircraft"
+version = "0.1.0"
+description = "Fine-grained aircraft variant classifier (FGVC-Aircraft) for CS 470"
+readme = "README.md"
+requires-python = ">=3.10"
+
+# Packages our code needs.
+# NOTE: torch and torchvision are deliberately NOT listed here.
+#   - On Kaggle they come preinstalled with the right GPU (CUDA) build.
+#   - On your laptop you install them yourself from pytorch.org so you get
+#     the CUDA build that matches your GTX 1650 driver.
+# Listing them here could make pip replace a working GPU install with a
+# different one, which is a classic source of headaches.
+dependencies = [
+    "fastai>=2.8",   # high-level training library (DataLoaders, Learner, lr_find, ...)
+    "timm",          # hundreds of modern pretrained image models
+    "pyyaml",        # reads our .yaml config files
+    "pandas",        # tables, used to list image paths + labels
+]
+
+# Extra tools only needed on your laptop. Install with:  pip install -e ".[dev]"
+[project.optional-dependencies]
+dev = [
+    "pytest",        # runs the tests in tests/
+    "jupyterlab",    # notebook editor
+    "nbstripout",    # strips notebook outputs before git commits
+    "kaggle",        # Kaggle command-line tool (push notebooks, download outputs)
+]
+
+# Tell setuptools our code lives in src/ (the "src layout", a common convention
+# that prevents accidentally importing the un-installed copy).
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Ship the YAML config files inside the package, so they're available on Kaggle too.
+[tool.setuptools.package-data]
+aircraft = ["configs/*.yaml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

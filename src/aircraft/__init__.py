@@ -1,0 +1,12 @@
+"""The `aircraft` package: FGVC-Aircraft variant classifier.
+
+This file marks the folder as a Python package. The modules are:
+
+    aircraft.config    - paths (laptop vs Kaggle) + loading YAML settings
+    aircraft.data      - dataset download + fastai DataLoaders
+    aircraft.train     - build the model (Learner) and train it
+    aircraft.evaluate  - accuracy and most-confused classes
+    aircraft.export    - (later) conversion for Android
+"""
+
+__version__ = "0.1.0"

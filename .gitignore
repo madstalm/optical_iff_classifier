@@ -1,0 +1,40 @@
+# ---- Things git should NEVER track ----
+
+# The dataset (2.6 GB) and anything we produce. These are too big for git, and they can
+# be re-downloaded or re-created anytime.
+data/
+outputs/
+models/
+*.pth
+*.pt
+*.pkl
+*.onnx
+*.tflite
+
+# SECRETS: your Kaggle API token. Treat it like a password.
+kaggle.json
+.env
+
+# Python virtual environment and caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Jupyter's autosave folder
+.ipynb_checkpoints/
+
+# Editor / OS clutter
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Android build files (for later)
+android/**/build/
+android/.gradle/
+android/local.properties

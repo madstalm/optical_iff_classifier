@@ -1,0 +1,28 @@
+# baseline.yaml: settings for our first training run.
+#
+# Why a config file? So hyperparameters live in ONE place instead of being
+# scattered across notebook cells. To try something new, copy this file
+# (e.g. to convnext_384.yaml), change a few values, and compare the two files.
+
+# ---------- Model ----------
+# Any timm model name works here. Browse options with:
+#   import timm; timm.list_models("*convnext*", pretrained=True)
+# convnext_tiny is a strong, modern, mid-sized backbone, good for a first
+# "how accurate can we get?" run. A phone-sized model comes later.
+arch: convnext_tiny.fb_in22k
+
+# ---------- Data ----------
+img_size: 320        # images are resized to img_size x img_size before training.
+                     # Bigger = more detail (helps fine-grained tasks) but slower.
+batch_size: 32       # images per training step. Lower it if you run out of GPU memory.
+valid_split: val     # which official split we validate on while developing ("val").
+                     # Switch to "test" only for the final, honest evaluation.
+sample_frac: 1.0     # fraction of the data to use. Set to e.g. 0.1 on your laptop
+                     # to debug the pipeline quickly. Overridden in notebooks if needed.
+
+# ---------- Training ----------
+epochs: 10           # number of passes over the training data (after the frozen warm-up epoch)
+base_lr: 0.002       # learning rate. Use learn.lr_find() to choose a better one.
+mixed_precision: true  # fp16 training: faster and uses less memory on Kaggle's T4.
+                       # (Your GTX 1650 gains little from it, but it doesn't hurt.)
+seed: 42             # fixes randomness so runs are repeatable
