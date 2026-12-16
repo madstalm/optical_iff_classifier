@@ -24,7 +24,8 @@ The script also copies `src/aircraft/iff_mapping.csv` and downloads the aircraft
 ## Using it
 - **Pinch** to zoom in until the aircraft fills a good part of the screen.
 - **Detector: OFF** identifies whatever is in the middle box, for aircraft the detector misses.
-- **Save photo** keeps the full photo, the crop the model saw and the answer. Copy them to
+- **Save photo** adds a picture with the box and readout to the gallery (album OpticalIFF). It
+  also keeps the clean photo, the crop the model saw and the answer. Copy those to
   `outputs/captures` with the phone plugged in (uninstalling the app deletes them):
   ```powershell
   & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" pull /sdcard/Android/data/com.example.opticaliff/files/captures outputs/
@@ -44,4 +45,5 @@ comes from the dataset, which we shouldn't republish.
 | `FrameAverager.kt` | Averages the last 3 frames for steadier answers. |
 | `IffDecider.kt` | Friend/foe call. Twin of `iff_decisions` in `src/aircraft/evaluate.py`. |
 | `BoxOverlay.kt` | Draws the box over the preview. |
+| `Readout.kt` | Draws the readout on a photo and saves it to the gallery. |
 | `SelfTest.kt` | Compares the phone with the laptop at startup. |

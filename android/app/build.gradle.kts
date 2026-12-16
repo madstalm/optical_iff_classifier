@@ -9,7 +9,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.opticaliff"
-        minSdk = 28              // oldest Android we support (9)
+        minSdk = 29              // oldest Android we support (10)
         targetSdk = 36           // newest Android we've designed for
         versionCode = 1
         versionName = "0.1"

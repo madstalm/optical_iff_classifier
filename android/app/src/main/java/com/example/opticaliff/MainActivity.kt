@@ -198,13 +198,13 @@ class MainActivity : ComponentActivity() {
 
             if (crop == null) {
                 averager.reset()
-                if (saveNextFrame) save(image, null, "no aircraft", "")
-                runOnUiThread {
-                    status.text = "NO AIRCRAFT"
-                    status.setTextColor(Color.LTGRAY)
-                    details.text = "Pinch to zoom in, or turn the detector off.\n${detected - started} ms"
-                    overlay.show(null, image.width, image.height)
-                }
+                val readout = Readout(
+                    "NO AIRCRAFT",
+                    "Pinch to zoom in, or turn the detector off.\n${detected - started} ms",
+                    Color.LTGRAY, box = null,
+                )
+                if (saveNextFrame) save(image, null, readout, top = "")
+                show(readout, image)
                 return
             }
 
@@ -216,46 +216,58 @@ class MainActivity : ComponentActivity() {
             val top = classifier.top(probabilities)
             val finished = SystemClock.elapsedRealtime()
 
-            if (saveNextFrame) {
-                // Note what the model said about THIS photo, not the average over several.
-                save(image, cropped, call.text, classifier.top(thisFrame).joinToString(" | ") { "${it.label} %.2f".format(it.probability) })
-            }
-
-            // 3. Show it. Only the main thread may touch the screen.
+            // 3. Show it, and save it if the button was pressed.
             val color = when (call.group) {
                 "friend" -> Color.GREEN
                 "foe" -> Color.RED
                 AMBIGUOUS -> Color.YELLOW
                 else -> Color.CYAN
             }
-            runOnUiThread {
-                status.text = "%s  %.0f%%".format(call.text, call.confidence * 100)
-                status.setTextColor(color)
-                details.text = buildString {
-                    top.forEach { appendLine("%s  %.0f%%".format(it.label, it.probability * 100)) }
-                    if (found != null) append("Aircraft %.0f%% sure. ".format(found.score * 100))
-                    append("Find ${detected - started} ms, identify ${finished - detected} ms")
-                }
-                overlay.show(crop, image.width, image.height, color)
+            val details = buildString {
+                top.forEach { appendLine("%s  %.0f%%".format(it.label, it.probability * 100)) }
+                if (found != null) append("Aircraft %.0f%% sure. ".format(found.score * 100))
+                append("Find ${detected - started} ms, identify ${finished - detected} ms")
             }
+            val readout = Readout(
+                "%s  %.0f%%".format(call.text, call.confidence * 100), details, color, crop
+            )
+            if (saveNextFrame) {
+                // For the CSV: what the model said about THIS photo, not the average of several.
+                val thisTop = classifier.top(thisFrame)
+                    .joinToString(" | ") { "${it.label} %.2f".format(it.probability) }
+                save(image, cropped, readout, thisTop)
+            }
+            show(readout, image)
         } catch (e: Exception) {
             Log.e(TAG, "Frame failed", e)
             runOnUiThread { details.text = "Error: $e" }
         }
     }
 
+    /** Put a readout on the screen. Only the main thread may touch the screen. */
+    private fun show(readout: Readout, image: Bitmap) = runOnUiThread {
+        status.text = readout.title
+        status.setTextColor(readout.color)
+        details.text = readout.details
+        overlay.show(readout.box, image.width, image.height, readout.color)
+    }
+
     /**
-     * Save the full photo, plus the exact crop the classifier saw, and note the result in
-     * captures.csv. Useful twice: for debugging, and as a real-world test set for later.
+     * Save this frame twice:
+     *  - to the gallery: the photo with the box and the readout drawn on it, for looking at
+     *  - to the app's own folder: the clean photo, the exact crop the classifier saw, and a
+     *    line in captures.csv. These are for debugging, and as a real-world test set later.
      */
-    private fun save(image: Bitmap, crop: Bitmap?, iffGroup: String, top: String) {
+    private fun save(image: Bitmap, crop: Bitmap?, readout: Readout, top: String) {
         saveNextFrame = false
         val folder = File(getExternalFilesDir(null), "captures").apply { mkdirs() }
         val name = SimpleDateFormat("yyyyMMdd_HHmmss_SSS", Locale.US).format(Date())
         image.writeJpeg(File(folder, "${name}_full.jpg"))
         crop?.writeJpeg(File(folder, "${name}_crop.jpg"))
-        File(folder, "captures.csv").appendText("$name,$iffGroup,$top\n")
-        runOnUiThread { Toast.makeText(this, "Saved $name", Toast.LENGTH_SHORT).show() }
+        File(folder, "captures.csv").appendText("$name,${readout.title},$top\n")
+
+        saveToGallery(this, drawReadout(image, readout), name)
+        runOnUiThread { Toast.makeText(this, "Saved to gallery", Toast.LENGTH_SHORT).show() }
     }
 
     override fun onDestroy() {

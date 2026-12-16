@@ -29,8 +29,14 @@ class Classifier(assets: AssetManager) : AutoCloseable {
     }
 
     // CPU is the simplest, most predictable choice. We can try Accelerator.GPU later.
+    // LiteRT only uses 1 thread unless told otherwise. Measured on a Pixel 5a (8 cores):
+    // 1 thread 1440 ms, 2 threads 830 ms, 4 threads 780 ms, 6 threads 630 ms.
     private val model = CompiledModel.create(
-        assets, "classifier.tflite", CompiledModel.Options(Accelerator.CPU)
+        assets,
+        "classifier.tflite",
+        CompiledModel.Options(Accelerator.CPU).apply {
+            cpuOptions = CompiledModel.CpuOptions(numThreads = 6)
+        },
     )
 
     // Buffers are the memory the model reads from and writes to. We reuse them every time.
