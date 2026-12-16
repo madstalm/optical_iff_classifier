@@ -2,5 +2,7 @@
 <resources>
     <string name="app_name">Optical IFF</string>
     <string name="loading">Loading…</string>
-    <string name="test_image_description">Bundled test image</string>
+    <string name="save">Save photo</string>
+    <string name="detector_on">Detector: ON</string>
+    <string name="detector_off">Detector: OFF</string>
 </resources>

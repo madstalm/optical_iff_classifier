@@ -18,3 +18,14 @@ foreach ($f in $files) {
     Copy-Item "$download/android_assets/$f" $assets
     Write-Host "Copied $f"
 }
+
+# The export contains the friend/foe table from when it ran. Use the current one instead.
+Copy-Item 'src/aircraft/iff_mapping.csv' $assets
+
+# The aircraft detector is a ready-made model from Google. It only needs downloading once.
+$detector = "$assets/efficientdet_lite0.tflite"
+if (-not (Test-Path $detector)) {
+    Invoke-WebRequest -UseBasicParsing -OutFile $detector `
+        'https://storage.googleapis.com/mediapipe-models/object_detector/efficientdet_lite0/float32/latest/efficientdet_lite0.tflite'
+    Write-Host 'Downloaded the aircraft detector'
+}

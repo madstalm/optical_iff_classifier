@@ -1,32 +1,67 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The screen: an image on top, text below. fitsSystemWindows keeps our content from
-     sliding underneath the status bar. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- The screen: camera preview, with the box overlay exactly on top of it, and a panel
+     with the results and buttons at the bottom. In a FrameLayout, later items are drawn
+     on top of earlier ones. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#000000"
     android:fitsSystemWindows="true"
-    android:orientation="vertical">
+    android:keepScreenOn="true">
 
-    <ImageView
-        android:id="@+id/image"
+    <androidx.camera.view.PreviewView
+        android:id="@+id/preview"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:contentDescription="@string/test_image_description"
-        android:scaleType="fitCenter" />
+        android:layout_height="match_parent" />
 
-    <ScrollView
+    <com.example.opticaliff.BoxOverlay
+        android:id="@+id/overlay"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1">
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#B0000000"
+        android:orientation="vertical"
+        android:padding="12dp">
 
         <TextView
-            android:id="@+id/result"
+            android:id="@+id/status"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="16dp"
+            android:gravity="center"
             android:text="@string/loading"
-            android:textIsSelectable="true"
-            android:textSize="18sp" />
-    </ScrollView>
-</LinearLayout>
+            android:textColor="#FFFFFF"
+            android:textSize="34sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/details"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/save"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/save" />
+
+            <Button
+                android:id="@+id/detector"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/detector_on" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
